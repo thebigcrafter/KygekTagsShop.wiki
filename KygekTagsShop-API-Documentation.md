@@ -17,7 +17,7 @@ class TagsActions {
     /* Properties */
     private Kygekraqmak\KygekTagsShop\TagsShop $plugin;
     private array $config;
-    private array $data;
+    private pocketmine\utils\Config $data;
     private bool $economyEnabled;
     private pocketmine\plugin\Plugin|null $economyAPI;
 
@@ -60,5 +60,56 @@ To access the API class, developers need to call the static method below:
 ```php
 Kygekraqmak\KygekTagsShop\TagsShop::getAPI();
 ```
+
+## Constants
+
+### [PUBLIC] API_VERSION
+```php
+API_VERSION = 1.0
+```
+The KygekTagsShop API version
+
+## Properties
+
+### [PRIVATE] $plugin
+```php
+TagsShop $plugin
+```
+The `Kygekraqmak\KygekTagsShop\TagsShop` class
+
+<hr>
+
+### [PRIVATE] $config
+```php
+array $plugin
+```
+The KygekTagsShop configuration file in YAML (`pocketmine\utlis\Config::getAll()`)
+
+<hr>
+
+### [PRIVATE] $data
+```php
+pocketmine\utils\Config $data
+```
+The KygekTagsShop database file in JSON (`pocketmine\utils\Config`)
+
+<hr>
+
+### [PRIVATE] $economyEnabled
+```php
+bool $economyEnabled
+```
+Whether economy mode is enabled (EconomyAPI plugin enabled)
+
+<hr>
+
+### [PRIVATE] $economyAPI
+```php
+pocketmine\plugin\Plugin|null $economyAPI
+```
+The `pocketmine\plugin\Plugin` class, including EconomyAPI main class  
+`null` if EconomyAPI plugin not enabled
+
+## Methods
 
 ## Coming Soon
