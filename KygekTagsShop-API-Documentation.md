@@ -63,7 +63,7 @@ Kygekraqmak\KygekTagsShop\TagsShop::getAPI();
 
 ## Constants
 
-### [PUBLIC] API_VERSION
+### [PUBLIC] `API_VERSION`
 ```php
 API_VERSION = 1.0
 ```
@@ -71,7 +71,7 @@ The KygekTagsShop API version
 
 ## Properties
 
-### [PRIVATE] $plugin
+### [PRIVATE] `$plugin`
 ```php
 TagsShop $plugin
 ```
@@ -79,7 +79,7 @@ The `Kygekraqmak\KygekTagsShop\TagsShop` class
 
 <hr>
 
-### [PRIVATE] $config
+### [PRIVATE] `$config`
 ```php
 array $plugin
 ```
@@ -87,7 +87,7 @@ The KygekTagsShop configuration file in YAML (`pocketmine\utlis\Config::getAll()
 
 <hr>
 
-### [PRIVATE] $data
+### [PRIVATE] `$data`
 ```php
 pocketmine\utils\Config $data
 ```
@@ -95,7 +95,7 @@ The KygekTagsShop database file in JSON (`pocketmine\utils\Config`)
 
 <hr>
 
-### [PRIVATE] $economyEnabled
+### [PRIVATE] `$economyEnabled`
 ```php
 bool $economyEnabled
 ```
@@ -103,13 +103,46 @@ Whether economy mode is enabled (EconomyAPI plugin enabled)
 
 <hr>
 
-### [PRIVATE] $economyAPI
+### [PRIVATE] `$economyAPI`
 ```php
 pocketmine\plugin\Plugin|null $economyAPI
 ```
-The `pocketmine\plugin\Plugin` class, including EconomyAPI main class  
+The `pocketmine\plugin\Plugin` class, including EconomyAPI main class\
 `null` if EconomyAPI plugin not enabled
 
 ## Methods
+
+### [PUBLIC] `__construct()`
+```php
+__construct()
+```
+`Kygekraqmak\KygekTagsShop\TagsActions` class constructor (Internal use only!)
+
+<hr>
+
+### [PUBLIC] `getAllTags()`
+```php
+getAllTags() : ?array
+```
+Get tags in config file\
+Returns an multidimensional associative array (`ID => [tag => price]`) or `null` if there are no tags\
+ID always starts from `0` and is ordered as that of in config file
+#### Returns
+`null|array`
+
+<hr>
+
+### [PUBLIC] `getTagPrice()`
+```php
+getTagPrice(int $tagid) : ?int
+```
+Get price of a tag\
+Returns null if:
+- EconomyAPI plugin is not installed or enabled, and/or
+- tag ID doesn't exists
+#### Parameters
+`int` `$tagid`
+#### Returns
+`null|int`
 
 ## Coming Soon
