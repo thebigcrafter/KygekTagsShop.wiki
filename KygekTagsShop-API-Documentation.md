@@ -128,7 +128,7 @@ Get tags in config file\
 Returns an multidimensional associative array (`ID => [tag => price]`) or `null` if there are no tags\
 ID always starts from `0` and is ordered as that of in config file
 #### Returns
-`null|array`
+- `null|array`
 
 <hr>
 
@@ -141,8 +141,23 @@ Returns null if:
 - EconomyAPI plugin is not installed or enabled, and/or
 - tag ID doesn't exists
 #### Parameters
-`int` `$tagid`
+- `int` `$tagid`
 #### Returns
-`null|int`
+- `null|int`
+
+<hr>
+
+### [PUBLIC] `getTagName()`
+```php
+getTagName(int $tagid) : ?string
+```
+Get tag display\
+Returns null if tag ID doesn't exists
+#### Parameters
+- `int` `$tagid`
+#### Returns
+- `null|string`
+
+<hr>
 
 ## Coming Soon
